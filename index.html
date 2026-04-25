@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<!--
+  <!DOCTYPE html> — deklarasi tipe dokumen: standar HTML5 (bukan XHTML lama).
+  Wajib di baris pertama agar browser tidak menebak-nebak mode lama.
+-->
+<!-- html = elemen paling luar (akar dokumen). lang="id" = bahasa isi: Indonesia (untuk aksesibilitas & terjemahan). -->
+<html lang="id">
+  <!--
+    <head> — wadah metadata: judul, tautan ke CSS, pengaturan; tidak tampil sebagai
+    isi artikel, tapi dipakai tab browser, mesin pencari, dsb.
+  -->
+  <head>
+    <!-- meta: informasi sebaris. charset = pengkodean huruf: UTF-8 = dukung A-Z, aksara Indonesia, emoji. -->
+    <meta charset="utf-8" />
+    <!--
+      name="viewport": lebar tampil di layar. width=device-width = lebar = lebar ponsel.
+      initial-scale=1 = mulai tanpa perbesar/perkecil. Penting tampil di HP.
+    -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- title: teks yang muncul di tab jendela browser. -->
+    <title>Daftar postingan — Blog Belajar</title>
+    <!--
+      link rel="stylesheet": sambungkan lembar gaya. href = alamat file CSS
+      (folder css, nama style.css). Tanpa ini halaman tampil polos.
+    -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <!-- body: semua isi visual utama halaman (tulisan, gambar, menu) ada di sini. -->
+  <body>
+    <!--
+      div = division = wadah generik, tidak punya makna khusus (beda artikel/section);
+      kita pakai + class "lengkung-atas" & CSS flex supaya footer nempel bawah.
+    -->
+    <div class="lengkung-atas">
+      <!--
+        header: bagian pucuk halaman (semantik HTML5) — sering logo + menu.
+        Bukan tipe huruf, melainkan wilayah "kepala situs" pada halaman ini.
+      -->
+      <header class="header-situs">
+        <!--
+          div: blok pembungkus. header-isi: baris berisi brand (judul) + nav sejajar (CSS).
+          class & id dipakai CSS/JS: kontainer, header-isi.
+        -->
+        <div class="kontainer header-isi">
+          <!--
+            a = anchor = tautan. href = tujuan klik. title = petunjuk saat kursor (tooltip).
+            class brand = tampil seperti logo/judul situs.
+          -->
+          <a class="brand" href="index.html" title="Ke beranda">Blog Belajar</a>
+          <!--
+            nav: blok navigasi (hanya pranala/tautan) — bantu pembaca layar paham ini menu.
+            aria-label: label pendek untuk teknologi akses ("Menu utama" dibacakan).
+          -->
+          <nav class="nav-link" aria-label="Menu utama">
+            <!--
+              Tiga a: halaman saat halaman. class aktif = tampil beda (CSS) untuk halaman yang sedang dibuka.
+            -->
+            <a class="aktif" href="index.html">Daftar</a>
+            <a href="baca.html">Baca (tanpa pilih id)</a>
+            <a href="kelola.html">Kelola</a>
+          </nav>
+        </div>
+      </header>
+
+      <!--
+        main: isi UTAMA halaman; satu <main> per halaman dianjurkan (bantu struktur/aksesibilitas).
+        id="main-beranda" bila mau disasar dari link atau skrip.
+      -->
+      <main class="main-halaman" id="main-beranda">
+        <!--
+          div + kontainer: batasi lebar konten, padding kiri-kanan (baca enak di layar lebar).
+        -->
+        <div class="kontainer">
+          <!-- h1: judul tingkat 1; satu h1 per halaman umum dipakai untuk topik halaman. -->
+          <h1 class="judul-halaman">Semua postingan</h1>
+          <!--
+            p: paragraf. penjelas-halaman: teks pengantar, bukan isi artikel; class untuk gaya.
+          -->
+          <p class="penjelas-halaman">Klik judul artikel untuk membaca. Data disimpan di perangkatmu (localStorage) — khusus untuk belajar, bukan situs online sungguhan.</p>
+
+          <!--
+            p: paragraf pesan. id="pesan-kosong" untuk getElementById di beranda.js.
+            hidden: atribut boolean — elemen disembunyikan dulu, JS bisa munculkan (removeAttribute).
+            Di dalam p ada a href ke halaman Kelola.
+          -->
+          <p id="pesan-kosong" class="pesan-kosong" hidden>Belum ada artikel. Buka <a href="kelola.html">Kelola</a> untuk menambah.</p>
+
+          <!--
+            ul = unordered list = daftar TANPA angka/urut (hanya bullet di CSS nanti).
+            id="daftar-postingan": target JS menyisipkan <li> tiap artikel.
+            aria-live="polite": bila isi list berubah, pembaca layar diberi tahu tanpa ganggu tiba-tiba.
+          -->
+          <ul class="daftar-postingan" id="daftar-postingan" aria-live="polite">
+            <!--
+              (li = list item) akan diisi lewat script; satu li per posting, berisi judul, cuplikan, meta.
+            -->
+          </ul>
+        </div>
+      </main>
+
+      <!-- footer: bagian bawah baki halaman (hak cipta, kredit). -->
+      <footer class="footer-situs">
+        <!-- p di dalam footer: satu paragraf teks. -->
+        <p>Blog sederhana untuk belajar — HTML, CSS, JavaScript.</p>
+      </footer>
+    </div>
+
+    <!--
+      script: muat kode JavaScript. src = alamat file .js (bukan isi kode di dalam tag).
+      Urutan penting: penyimpanan dulu, lalu beranda (karena memanggil BlogStorage).
+    -->
+    <script src="js/penyimpanan.js"></script>
+    <script src="js/beranda.js"></script>
+  </body>
+</html>

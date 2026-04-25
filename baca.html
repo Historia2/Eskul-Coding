@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!-- Lihat index.html: penjelas <!DOCTYPE html> sama di semua file. -->
+<!--
+  Halaman ini: membaca SATU artikel. ID artikel dari alamat: baca.html?id=ID_POSTING
+-->
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Membaca artikel — Blog Belajar</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="lengkung-atas">
+      <header class="header-situs">
+        <div class="kontainer header-isi">
+          <a class="brand" href="index.html">Blog Belajar</a>
+          <nav class="nav-link" aria-label="Menu utama">
+            <a href="index.html">Daftar</a>
+            <a class="aktif" href="baca.html">Baca</a>
+            <a href="kelola.html">Kelola</a>
+          </nav>
+        </div>
+      </header>
+
+      <!--
+        <main> — fokus konten: satu artikel. Class main-halaman: jarak/isi sama halaman lain.
+        Penjelas div/header/nav/a lihat index.html; pola sama.
+      -->
+      <main class="main-halaman">
+        <!--
+          <div> — wadah + dua class: lebar tengah + variasi sempit (baca fokus).
+          id="wadah-baca": sekadar penanda; bisa dipakai gaya/CSS khusus.
+        -->
+        <div class="kontainer kontainer--sempit" id="wadah-baca">
+          <!--
+            p: paragraf pesan error. id="pesan-gagal" untuk baca.js.
+            hidden: sembunyi bawaan; JS buka jika artikel tidak ditemukan / id kosong.
+            <a> di dalam: kembali ke index.html.
+          -->
+          <p id="pesan-gagal" class="pesan-kosong" hidden>Artikel tidak ditemukan. <a href="index.html">Kembali ke daftar</a>.</p>
+
+          <!--
+            <article> — wadah SEMANTIK untuk SATU karya mandiri (tulisan artikel, berita, komentar).
+            Bukan tipe huruf, melainkan pemberitahuan ke browser: ini isi bacaan utama.
+            id="artikel-utama", hidden: disembunyikan sampai JS penuhi isi.
+          -->
+          <article id="artikel-utama" hidden>
+            <!--
+              p: satu baris meta. id artikel-meta — diisi teks (penulis · tanggal) lewat textContent.
+            -->
+            <p class="meta-artikel" id="artikel-meta"></p>
+            <!--
+              h1: judul artikel (satu fokus tiap <article> di sini wajar).
+            -->
+            <h1 class="judul-artikel" id="artikel-judul"></h1>
+            <!--
+              <div> — wadah isi panjang; role="article" = penegasan aksesibilitas (bisa redundan, tidak salah).
+              id artikel-isi: isi asli; CSS white-space: pre-wrap mempertahankan ganti baris.
+            -->
+            <div class="isi-artikel" id="artikel-isi" role="article"></div>
+            <!--
+              p: baris pranala. Dua <a> dengan class tombol (tampil mirip tombol lewat CSS).
+              style="margin-left:0.5rem" — jarak inline (lebih rapi: bisa pindah ke class CSS nanti).
+              id tautan-kelola: href diisi baca.js ke kelola.html?edit=...
+            -->
+            <p><a class="tombol" href="index.html">← Kembali ke daftar</a> <a class="tombol" id="tautan-kelola" href="kelola.html" style="margin-left: 0.5rem">Edit di Kelola</a></p>
+          </article>
+        </div>
+      </main>
+
+      <footer class="footer-situs">
+        <p>Blog sederhana untuk belajar — baca satu artikel per alamat (URL).</p>
+      </footer>
+    </div>
+
+    <script src="js/penyimpanan.js"></script>
+    <script src="js/baca.js"></script>
+  </body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<!-- Halaman Kelola: tambah, ubah, hapus artikel. Data: localStorage (bukan ke server). -->
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kelola postingan — Blog Belajar</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="lengkung-atas">
+      <header class="header-situs">
+        <div class="kontainer header-isi">
+          <a class="brand" href="index.html">Blog Belajar</a>
+          <nav class="nav-link" aria-label="Menu utama">
+            <a href="index.html">Daftar</a>
+            <a href="baca.html">Baca</a>
+            <a class="aktif" href="kelola.html">Kelola</a>
+          </nav>
+        </div>
+      </header>
+
+      <main class="main-halaman">
+        <div class="kontainer">
+          <h1 class="judul-halaman">Kelola postingan</h1>
+          <!--
+            p: paragraf. Di dalam: <strong> = penekanan kuat (bold, makna “penting”).
+            Bukan cuma gaya: pembaca layar mengeraskan suara baca di strong.
+          -->
+          <p class="penjelas-halaman">Form di bawah untuk <strong>menambah</strong> artikel baru, atau pilih <strong>edit / hapus</strong> di tabel.</p>
+
+          <!--
+            <form> — wadah kirim data; action default halaman sendiri, kita tangkap submit di JS.
+            id="form-posting" untuk getElementById. novalidate: matikan validasi HTML5 bawaan, kita cek lewat skrip lama/seragam.
+            name pada input = nama field saat submit (bisa dipakai FormData/GET; di sini skrip baca lewat value).
+          -->
+          <form id="form-posting" novalidate>
+            <!--
+              input type="hidden": field tidak tampil di layar, nilai ikut "form" / dibaca lewat getElementById.
+              Simpan id postingan saat mode edit; kosong = mode buat baru.
+            -->
+            <input type="hidden" id="id-edit" name="idEdit" value="" />
+
+            <!--
+              div.form-group: grup label + field (bantu CSS: jarak antar bidang).
+            -->
+            <div class="form-group">
+              <!--
+                label: teks dekat input. for="..." harus sama id input — klik label = fokus ke input.
+              -->
+              <label for="input-penulis">Nama penulis</label>
+              <!--
+                input type="text" — baris teks tunggal. placeholder: petunjuk, hilang saat user mengetik.
+                autocomplete="name" — petunjuk browser: ini nama orang (bisa bantu isi dari kontak).
+              -->
+              <input class="input-teks" type="text" id="input-penulis" name="penulis" placeholder="Nama tampil di artikel" autocomplete="name" />
+            </div>
+
+            <div class="form-group">
+              <label for="input-judul">Judul</label>
+              <!-- required: browser minta isi; dengan novalidate, perilaku tergantung, kita tetap cek di JS. -->
+              <input class="input-teks" type="text" id="input-judul" name="judul" required placeholder="Judul artikel" />
+            </div>
+
+            <div class="form-group">
+              <label for="input-isi">Isi (boleh beberapa paragraf, ganti baris = paragraf baru saat tampil)</label>
+              <!--
+                textarea: banyak baris teks, bisa Enter untuk baris baru. required seperti input judul.
+              -->
+              <textarea class="textarea-isi" id="input-isi" name="isi" required placeholder="Tulis isi artikel di sini..."></textarea>
+            </div>
+
+            <!--
+              button type="submit" — pencet = kirim form, event submit (ditangkap kelola.js, preventDefault).
+            -->
+            <button type="submit" class="tombol tombol--muda" id="tombol-simpan">Simpan postingan</button>
+            <!--
+              button type="button" — TIDAK submit form, hanya menjalankan JS (addEventListener click).
+            -->
+            <button type="button" class="tombol" id="tombol-batal-edit" hidden>Batalkan edit</button>
+            <!--
+              p: tampil pesan sukses/eror setelah simpan. role="status" = pesan periksa status, aria-live: umumkan ke pembaca layar bila isi berubah.
+            -->
+            <p class="penjelas-halaman" id="pesan-form" role="status" aria-live="polite" style="margin-top: 1rem"></p>
+          </form>
+
+          <!--
+            div: pembungkus tabel + overflow horizontal di layar sempit (tabel post).
+          -->
+          <div class="tabel-wadah">
+            <!--
+              table: tabel data. aria-label: nama singkat tabel untuk teknologi akses.
+              thead: baris judul kolom. tbody: baris isi; id isi-tabel = baris isi ditempel JS.
+            -->
+            <table class="tabelpost" id="tabel-post" aria-label="Daftar semua postingan">
+              <thead>
+                <!--
+                  <tr> = table row, satu baris. <th> = table header cell, sel judul (bukan h1–h6).
+                -->
+                <tr>
+                  <th>Judul</th>
+                  <th>Diubah</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="isi-tabel">
+                <!-- isi: <tr><td>…</td>… dibangun lewat JavaScript (kelola.js). -->
+              </tbody>
+            </table>
+          </div>
+          <!--
+            p: pesan jika tabel belum punya data (kondisi: hidden, JS tampilkan bila perlu).
+          -->
+          <p class="penjelas-halaman" id="pesan-tabel-kosong" hidden>Belum ada data. Isi form di atas untuk menambah artikel.</p>
+        </div>
+      </main>
+
+      <footer class="footer-situs">
+        <p>Data hanya tersimpan di browser ini, tidak ke internet.</p>
+      </footer>
+    </div>
+
+    <script src="js/penyimpanan.js"></script>
+    <script src="js/kelola.js"></script>
+  </body>
+</html>
